@@ -1,11 +1,9 @@
 `timescale 1ns / 1ps
 //Ciecen Lestari
 //
-//Bipolar SC QIF Neuron Model with the LFSR and bitlength parameterized to same value,
-// can also modify them to be different lengths, but watch out for lfsr decorrelation
-// and limit issues.
+//Bipolar SC QIF Neuron Model
 
-module sc_bi_qif_modlfsr(clk, rst_n, b_input, out_count);
+module sc_bi_qif_tto(clk, rst_n, b_input, out_count);
 input wire clk, rst_n;
 parameter N = 9; //bitlength of integrator counter and input/output
 parameter LFSR_N = N;// bitlength of lfsr, cannot be lower than N or 4 (due to how I coded the lfsr comparison arrangement)
