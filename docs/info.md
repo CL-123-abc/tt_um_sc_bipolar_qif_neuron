@@ -11,9 +11,10 @@ You can also include images in this folder and reference them in the markdown. E
 
 Stochastic Computing is a method of computing that uses values represented by probabilities. This project uses the bipolar format of stochastic computing to model a QIF neuron, which will spike if the input is large enough.
 
-The QIF equation used is dx/dt = x^2 + I (from Wikipedia: https://en.wikipedia.org/wiki/Quadratic_integrate_and_fire). The model here is a feedback loop with only 1 input, which is the added component in the equation.
-
 DIAGRAM
+
+The QIF equation used is dx/dt = x^2 + I (from Wikipedia: https://en.wikipedia.org/wiki/Quadratic_integrate_and_fire). 
+The model here is a feedback loop with only 1 direct input to the neuron, which is the added component 'I' in the equation. The inputs can control the value of I, whether it is active and can reset the model. The outputs directly show the value in the integrator which is also the neuron's value.
 
 REFERENCES USED:
 [1] 
