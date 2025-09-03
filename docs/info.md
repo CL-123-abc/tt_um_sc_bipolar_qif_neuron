@@ -14,18 +14,17 @@ Stochastic Computing is a method of computing that uses values represented by pr
 DIAGRAM
 
 The QIF equation used is dx/dt = x^2 + I (from Wikipedia: https://en.wikipedia.org/wiki/Quadratic_integrate_and_fire). 
-The model here is a feedback loop with only 1 direct input to the neuron, which is the added component 'I' in the equation. The inputs can control the value of I, whether 'I' is active and can reset the model. The outputs directly show the value in the integrator, which is also the neuron's value.
+The model here is a feedback loop with only 1 direct input to the neuron, which is the added component 'I' in the equation. The inputs can control the value of I, whether 'I' is active. The outputs directly show the value in the integrator, which is also the neuron's value.
 
 REFERENCES USED:
 [1] 
 
 ## How to test
 WIP
-Use the inputs to set the input value for the b value. 
-Set Input [1] high to activate the value of b. If it is low, b stays at 0.
-Set Input [0] high to reset the value of the neuron.
+Use the inputs [7:0] and IO [0] to set the input value for the b value. 
+Set IO [1] high to activate the value of b. If it is low, b stays at 0.
 
-The integrator's value is directly output as the neuron's current value. 
+The integrator's value is directly output as the neuron's current value in output [7:0] and IO [7]. 
 
 ## External hardware
 
