@@ -22,7 +22,6 @@ REFERENCES USED:
 ## How to test
 WIP
 Use the inputs [7:0] and IO [0] to set the input value for the b value. 
-Set IO [1] high to activate the value of b. If it is low, b stays at 0.
 
 The integrator's value is directly output as the neuron's current value in output [7:0] and IO [7]. 
 
