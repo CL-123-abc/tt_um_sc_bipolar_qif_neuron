@@ -22,7 +22,7 @@ module tt_um_sc_bipolar_qif_neuron (
     
   // All output pins must be assigned. If not used, assign to 0.
   assign ui_in = b_input[7:0];
-  assign ui_in = b_input[8];
+    assign uio_in[0] = b_input[8];
   assign uo_out  = out_count[7:0];  
   assign uio_out[7] = out_count[8];
   assign uio_oe  = 8'b10000000;
