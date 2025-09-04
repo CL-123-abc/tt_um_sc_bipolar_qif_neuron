@@ -21,8 +21,8 @@ module tt_um_sc_bipolar_qif_neuron (
     sc_bi_qif_tto QIF_Neuron(.clk(clk), .rst_n(rst_n), .b_input(b_input_wire), .out_count(out_count_wire));
     
   // All output pins must be assigned. If not used, assign to 0.
-    assign ui_in = b_input_wire[7:0];
-    assign uio_in[0] = b_input_wire[8];
+    ui_in[7:0] = b_input_wire[7:0];
+    uio_in[0] = b_input_wire[8];
     assign uo_out[7:0] = out_count_wire[7:0];  
     assign uio_out[7] = out_count_wire[8];
     assign uio_oe[7]  = 1;
