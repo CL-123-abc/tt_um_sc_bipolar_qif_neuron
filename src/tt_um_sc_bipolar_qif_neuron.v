@@ -31,3 +31,82 @@ module tt_um_sc_bipolar_qif_neuron (
 
 endmodule
 
+//Ciecen Lestari
+//
+//Bipolar SC QIF Neuron Model with the LFSR and bitlength parameterized to same value,
+// can also modify them to be different lengths, but watch out for lfsr decorrelation
+// and limit issues.
+
+module sc_bi_qif_tto(clk, rst_n, b_input, out_count);
+input wire clk, rst_n;
+parameter N = 9; //bitlength of integrator counter and input/output
+parameter LFSR_N = N;// bitlength of lfsr, cannot be lower than N or 4 (due to how I coded the lfsr comparison arrangement)
+
+input wire [N-1:0] b_input;
+output reg [N-1:0] out_count;
+
+reg [N-1:0] int_count;
+reg [LFSR_N-1:0] lfsr;
+reg next_lfsr;
+reg add_scbit, mul_scbit, int_scbit, int_scbit_two, add_sel, b_scbit;
+parameter [LFSR_N-1:0] LFSR_SEED = (2**LFSR_N)-1-(2**(LFSR_N)/7); //Arbitrary seed
+parameter [N-1:0] FULL_COUNTER = ((2**(N))-1); 
+parameter [N-1:0] HALF_COUNTER = (2**(N-1)); 
+
+always@(posedge clk or posedge rst_n) begin
+    if (rst_n == 0) begin
+        int_count <= 0; // Integrator Counter
+        
+        lfsr <= LFSR_SEED; // LFSR Set seed
+        next_lfsr <= 0; // Reset next lfsr value
+        add_scbit <= 0;
+        mul_scbit <= 0;
+        int_scbit <= 0;
+        int_scbit_two <= 0;
+        add_sel <= 0;
+        b_scbit <= 0;
+        
+        out_count <= 0;
+    end
+    else begin
+        
+        //Reset
+        //Force a reset when hitting the limit so you dont have to wait for another add = 1
+        if (int_count == FULL_COUNTER) begin 
+            int_count <= 0;
+            next_lfsr <= 0; // Reset next lfsr value, important to keep the lfsr repeating sequences
+        end
+        else begin
+            //LFSR Behavior
+            next_lfsr <= lfsr[LFSR_N-1] ^ lfsr[LFSR_N-4]; //LFSR
+            lfsr[LFSR_N-1:0] <= {lfsr[LFSR_N-2:0], next_lfsr}; // Next LFSR value
+            
+            //Integrator Behavior
+            // Hold a limit so that the counter can go under 0 and reset to full value
+            if(add_scbit == 1) begin
+                int_count <= int_count + 1'b1;
+            end
+            else if ((add_scbit == 0) && (int_count != 0)) begin
+                int_count <= int_count - 1'b1;
+            end
+            
+            //Comparison to generate sc bits
+            //Scrambling assumes there are at least 4 bits.
+            add_sel <= (HALF_COUNTER > {lfsr[N-3:0], lfsr[N-1], lfsr[N-2]}); 
+            b_scbit <= (b_input > {lfsr[N-4:0],lfsr[N-1:N-3]});
+            int_scbit <= (int_count > lfsr[N-1:0]);
+            
+            // Multiply and Adding
+            mul_scbit <= !(int_scbit ^ int_scbit_two);
+            add_scbit <= (add_sel? mul_scbit: b_scbit);
+            int_scbit_two <= int_scbit;
+           
+        end
+        
+        out_count <= int_count;
+    end
+end
+
+endmodule
+
+
