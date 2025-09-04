@@ -24,10 +24,12 @@ module tt_um_sc_bipolar_qif_neuron (
     
   // All output pins must be assigned. If not used, assign to 0.
     assign uio_oe[7]  = 1;
+    assign uio_oe[6:1] = 6'b000000;
     assign uio_oe[0] = 0;
-
+    assign uio_out[6:0] = 7'b0000000;
+    
   // List all unused inputs to prevent warnings
-    wire _unused = &{ena, uio_oe[6:1], uio_in[7:1], uio_out[6:0], 1'b0}; // uio_oe, uio_out, uio_in
+    wire _unused = &{ena, uio_in[7:1], 1'b0}; // uio_oe, uio_out, uio_in
 
 endmodule
 
