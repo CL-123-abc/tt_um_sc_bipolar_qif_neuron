@@ -5,7 +5,7 @@
 // can also modify them to be different lengths, but watch out for lfsr decorrelation
 // and limit issues.
 
-module sc_bi_qif_modlfsr(clk, rst_n, b_input, out_count);
+module sc_bi_qif_tto(clk, rst_n, b_input, out_count);
 input wire clk, rst_n;
 parameter N = 9; //bitlength of integrator counter and input/output
 parameter LFSR_N = N;// bitlength of lfsr, cannot be lower than N or 4 (due to how I coded the lfsr comparison arrangement)
