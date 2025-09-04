@@ -36,3 +36,7 @@ async def test_project(dut):
     # one or more clock cycles, and asserting the expected output values.
     dut.ui_in.value = 20
     dut_uio_in.value = 30
+
+    for i in range(0, n_clock):
+        
+    
