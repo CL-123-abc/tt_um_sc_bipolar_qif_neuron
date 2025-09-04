@@ -22,7 +22,7 @@ parameter [N-1:0] FULL_COUNTER = ((2**(N))-1);
 parameter [N-1:0] HALF_COUNTER = (2**(N-1)); 
 
 always@(posedge clk or posedge rst_n) begin
-    if (rst_n) begin
+    if (rst_n == 0) begin
         int_count <= 0; // Integrator Counter
         
         lfsr <= LFSR_SEED; // LFSR Set seed
