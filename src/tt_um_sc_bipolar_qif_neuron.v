@@ -37,19 +37,16 @@ endmodule
 //Bipolar SC QIF Neuron Model
 module sc_bi_qif_tto(clk, rst_n, b_input, out_count);
 input wire clk, rst_n;
-parameter N = 9; //bitlength of integrator counter and input/output
-parameter LFSR_N = N;// bitlength of lfsr, cannot be lower than N or 4 (due to how I coded the lfsr comparison arrangement)
+input wire [8:0] b_input;
+output reg [8:0] out_count;
 
-input wire [N-1:0] b_input;
-output reg [N-1:0] out_count;
-
-reg [N-1:0] int_count;
-reg [LFSR_N-1:0] lfsr;
+reg [8:0] int_count;
+reg [8:0] lfsr;
 reg next_lfsr;
 reg add_scbit, mul_scbit, int_scbit, int_scbit_two, add_sel, b_scbit;
-parameter [LFSR_N-1:0] LFSR_SEED = (2**LFSR_N)-1-(2**(LFSR_N)/7); //Arbitrary seed
-parameter [N-1:0] FULL_COUNTER = ((2**(N))-1); 
-parameter [N-1:0] HALF_COUNTER = (2**(N-1)); 
+    parameter [8:0] LFSR_SEED = (2**9)-1-(2**(9)/7); //Arbitrary seed
+    parameter [8:0] FULL_COUNTER = ((2**(9))-1); 
+    parameter [8:0] HALF_COUNTER = (2**(9-1)); 
 
 always@(posedge clk or posedge rst_n) begin
     if (rst_n == 0) begin
@@ -76,8 +73,8 @@ always@(posedge clk or posedge rst_n) begin
         end
         else begin
             //LFSR Behavior
-            next_lfsr <= lfsr[LFSR_N-1] ^ lfsr[LFSR_N-4]; //LFSR
-            lfsr[LFSR_N-1:0] <= {lfsr[LFSR_N-2:0], next_lfsr}; // Next LFSR value
+            next_lfsr <= lfsr[8] ^ lfsr[5]; //LFSR
+            lfsr[8:0] <= {lfsr[7:0], next_lfsr}; // Next LFSR value
             
             //Integrator Behavior
             // Hold a limit so that the counter can go under 0 and reset to full value
@@ -90,9 +87,9 @@ always@(posedge clk or posedge rst_n) begin
             
             //Comparison to generate sc bits
             //Scrambling assumes there are at least 4 bits.
-            add_sel <= (HALF_COUNTER > {lfsr[N-3:0], lfsr[N-1], lfsr[N-2]}); 
-            b_scbit <= (b_input > {lfsr[N-4:0],lfsr[N-1:N-3]});
-            int_scbit <= (int_count > lfsr[N-1:0]);
+            add_sel <= (HALF_COUNTER > {lfsr[6:0], lfsr[8], lfsr[7]}); 
+            b_scbit <= (b_input > {lfsr[5:0],lfsr[8:6]});
+            int_scbit <= (int_count > lfsr[8:0]);
             
             // Multiply and Adding
             mul_scbit <= !(int_scbit ^ int_scbit_two);
