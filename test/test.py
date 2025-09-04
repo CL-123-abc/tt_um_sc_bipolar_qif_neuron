@@ -27,7 +27,7 @@ async def test_project(dut):
 
     # Set the input values you want to test
     dut.ui_in.value = 20
-    dut.uio_in.value = 30
+    dut.uio_in[0].value = 1
 
     # Wait for one clock cycle to see the output values
     await ClockCycles(dut.clk, 1)
@@ -35,8 +35,9 @@ async def test_project(dut):
     # Keep testing the module by changing the input values, waiting for
     # one or more clock cycles, and asserting the expected output values.
     dut.ui_in.value = 20
-    dut_uio_in.value = 30
+    dut_uio_in[0].value = 1
 
+    n_clock = 10
     for i in range(0, n_clock):
-        
+         await ClockCycles(dut.clk, 1)
     
