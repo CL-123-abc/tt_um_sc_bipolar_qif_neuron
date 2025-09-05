@@ -55,7 +55,7 @@ parameter [LFSR_N-1:0] LFSR_SEED = (2**LFSR_N)-1-(2**(LFSR_N)/7); //Arbitrary se
 parameter [N-1:0] FULL_COUNTER = ((2**(N))-1); 
 parameter [N-1:0] HALF_COUNTER = (2**(N-1)); 
 
-    always@(posedge clk or negedge rst_n) begin
+    always@(negedge clk or negedge rst_n) begin
         if (rst_n == 0) begin
         int_count <= 0; // Integrator Counter
         
