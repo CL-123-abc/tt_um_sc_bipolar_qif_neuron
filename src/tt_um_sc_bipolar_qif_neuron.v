@@ -41,7 +41,7 @@ endmodule
 
 module sc_bi_qif_tto(clk, rst_n, b_input, out_count);
 input wire clk, rst_n;
-parameter N = 1d'9; //bitlength of integrator counter and input/output
+parameter N = 1'd9; //bitlength of integrator counter and input/output
 parameter LFSR_N = N;// bitlength of lfsr, cannot be lower than N or 4 (due to how I coded the lfsr comparison arrangement)
 
 input wire [N-1:0] b_input;
