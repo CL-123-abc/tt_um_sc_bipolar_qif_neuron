@@ -13,7 +13,7 @@ Stochastic Computing is a method of computing that uses values represented by pr
 
 DIAGRAM
 
-The QIF equation used is $dx \frac {dt} = x^2 + b$, and in this digital design it can be written as $x_{(n)} = x_{(n-1)} + x_{(n-1)}^2 + b$.
+The QIF equation used is $\frac {dx} {dt}\ = x^2 + b$, and in this digital design it can be written as $x_{(n)} = x_{(n-1)} + x_{(n-1)}^2 + b$.
 The model here is a feedback loop with only 1 direct input to the neuron, which is the added component 'b' in the equation. The inputs can control the value of I, whether 'I' is active. The outputs directly show the value in the integrator, which is also the neuron's value.
 
 REFERENCES:
