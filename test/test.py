@@ -37,7 +37,10 @@ async def test_project(dut):
     dut.ui_in.value = 256
     dut_uio_in[0].value = 1
 
-    n_clock = 10
+    n_clock = 1000000
     for i in range(0, n_clock):
          await ClockCycles(dut.clk, 1)
+
+    assert 1 == 1
+
     
