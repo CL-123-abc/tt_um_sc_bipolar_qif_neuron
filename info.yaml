@@ -1,6 +1,6 @@
 # Tiny Tapeout project information
 project:
-  title:        "Stochastic Computing Based QIF neuron"      # Project title
+  title:        "Stochastic Computing based QIF model neuron"      # Project title
   author:       "Ciecen Lestari, Ze-An Chen and David Parent"      # Your name
   discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
   description:  "Models a QIF neuron using Stochastic Computing (probability based values) in bipolar format"      # One line description of what your project does
