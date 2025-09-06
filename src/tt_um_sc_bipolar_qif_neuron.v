@@ -33,8 +33,6 @@ module tt_um_sc_bipolar_qif_neuron (
 
 endmodule
 
-//Ciecen Lestari
-//
 //Bipolar SC QIF Neuron Model with the LFSR and bitlength parameterized to same value,
 // can also modify them to be different lengths, but watch out for lfsr decorrelation
 // and limit issues.
