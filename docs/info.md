@@ -21,8 +21,8 @@ The model here is a feedback loop with only 1 direct input to the neuron, which 
 
 
 ## How to test
-Use the inputs {uio_in [0] and ui_in [7:0]} to set the input value of 9 bits for the b value. 
-The integrator's value is directly output as the neuron's current value in as 9 bits : {uio_out[7], output [7:0]}. 
+Use the inputs {ui_in [7:0], uio_in [0]} to set the input value of 9 bits for the b value. 
+The integrator's value is directly output as the neuron's current value in as 9 bits : {output [7:0], uio_out[7]}. 
 
 ## External hardware
 Oscilloscope to see the output of the model neuron.
