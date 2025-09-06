@@ -13,7 +13,7 @@ Stochastic Computing (SC) is a method of computing that uses values represented 
 
 The QIF equation used is $\frac {dx} {dt}\ = x^2 + b$, and in this digital design a rewritten version is used as $x_{(n)} = x_{(n-1)} + a(x_{(n-1)}^2 + b)$.
 
-In a SC bipolar format, the range of values represented by the bitstream becomes [-1,1]. In this format, a XNOR gate functions as a multiplier, a MUX functions as a adder and a up/down counter functions as an integrator $^{[4]}$. A flip flop is needed to decorrelate the same bitstream coming from the counter so that the XNOR can function as a self-multiplier.
+In a SC bipolar format, the range of values represented by the bitstream becomes [-1,1]. In this format, a XNOR gate functions as a multiplier, a MUX functions as a adder and a up/down counter functions as an integrator. A flip flop is needed to decorrelate the same bitstream coming from the counter so that the XNOR can function as a self-multiplier.
 
 The LFSR in this design generates psuedo random numbers which are used to generate the value carrying random bitstreams in SC, using comparators. The LFSR's generated values were scrambled so that multiple values could be used together without decorrelation issues.
 
